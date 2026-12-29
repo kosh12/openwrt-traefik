@@ -5,8 +5,9 @@ Traefik proxy for the OpenWRT operating system with embedded plugins
 
 ## Prebuilt packages
 
-Starting from the first release, ready-to-install `.ipk` packages are built
-automatically for OpenWrt **25.12.x** and attached to every GitHub release.
+Starting from the first release, ready-to-install packages are built
+automatically for OpenWrt **25.12.x** (APK format, the package manager of
+OpenWrt 25.x) and attached to every GitHub release.
 Supported targets (the most popular Wi-Fi 6/7 router platforms):
 
 | Target               | Architecture       | Example devices                                  |
@@ -16,8 +17,16 @@ Supported targets (the most popular Wi-Fi 6/7 router platforms):
 | armsr/armv8          | aarch64_generic    | generic ARMv8 (soft-routers, SBC, VMs)          |
 | x86/64               | x86_64             | x86 soft-routers                                |
 
-Download the `.ipk` matching your router's architecture (check with
-`cat /etc/openwrt_release` and `uname -m` on the router) and install it:
+Download the package matching your router's architecture (check with
+`cat /etc/openwrt_release` and `uname -m` on the router) and install it.
+
+OpenWrt 25.x uses APK:
+
+```sh
+apk add ./traefik-3.8.3-r1_<arch>.apk
+```
+
+On older OpenWrt releases (opkg-based), use the `.ipk` variant:
 
 ```sh
 opkg install traefik_3.8.3-r1_<arch>.ipk

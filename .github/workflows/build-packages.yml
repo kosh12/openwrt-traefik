@@ -71,13 +71,14 @@ jobs:
           cd openwrt-sdk-*/
           ./scripts/feeds update packages
 
-      - name: Place traefik package into the feed
+      - name: Place traefik package into the build tree
         run: |
           sdk=$(echo openwrt-sdk-*/)
-          mkdir -p "${sdk}feeds/packages/net/traefik"
-          cp -r Makefile files patches "${sdk}feeds/packages/net/traefik/"
-          # Install feeds AFTER copying the package so that traefik itself
-          # gets linked into package/feeds/packages/ and becomes a make target.
+          # The build system scans $(TOPDIR)/package/** directly (no feed
+          # index involved), so the package becomes a make target right away.
+          mkdir -p "${sdk}package/net/traefik"
+          cp -r Makefile files patches "${sdk}package/net/traefik/"
+          # Install feed packages (golang1.27 host compiler etc.)
           cd "${sdk}"
           ./scripts/feeds install -a -p packages
 
@@ -92,15 +93,25 @@ jobs:
       - name: Collect packages
         run: |
           mkdir -p dist
-          find openwrt-sdk-*/bin/packages -name 'traefik_*.ipk' -exec cp -v {} dist/ \;
-          test -n "$(ls -A dist/*.ipk)" || { echo "no .ipk produced"; exit 1; }
-          (cd dist && sha256sum traefik_*.ipk > "SHA256SUMS.${{ matrix.openwrt_version }}.${{ matrix.target.arch }}.txt")
+          found=0
+          for f in $(find openwrt-sdk-*/bin/packages \( -name 'traefik*.apk' -o -name 'traefik*.ipk' \) -type f); do
+            name=$(basename "$f")
+            case "$name" in
+              # apk names do not carry the architecture, append it
+              *.apk) cp -v "$f" "dist/${name%.apk}_${{ matrix.target.arch }}.apk" ;;
+              *)     cp -v "$f" "dist/$name" ;;
+            esac
+            found=1
+          done
+          [ "$found" = 1 ] || { echo "no packages produced"; exit 1; }
+          (cd dist && sha256sum traefik_* > "SHA256SUMS.${{ matrix.openwrt_version }}.${{ matrix.target.arch }}.txt")
 
       - name: Attach packages to the release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
           files: |
+            dist/traefik_*.apk
             dist/traefik_*.ipk
             dist/SHA256SUMS.*.txt
 
