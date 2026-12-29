@@ -104,15 +104,15 @@ jobs:
             found=1
           done
           [ "$found" = 1 ] || { echo "no packages produced"; exit 1; }
-          (cd dist && sha256sum traefik_* > "SHA256SUMS.${{ matrix.openwrt_version }}.${{ matrix.target.arch }}.txt")
+          (cd dist && sha256sum traefik* > "SHA256SUMS.${{ matrix.openwrt_version }}.${{ matrix.target.arch }}.txt")
 
       - name: Attach packages to the release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/traefik_*.apk
-            dist/traefik_*.ipk
+            dist/traefik*.apk
+            dist/traefik*.ipk
             dist/SHA256SUMS.*.txt
 
       - name: Upload artifacts (manual run)
