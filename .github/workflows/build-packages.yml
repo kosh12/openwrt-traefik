@@ -1,0 +1,107 @@
+name: Build OpenWrt packages
+
+# Builds traefik .ipk packages for popular Wi-Fi 6/7 router targets
+# using the official OpenWrt SDK, and attaches them to the GitHub release.
+#
+# Targets:
+#   - mediatek/filogic   (aarch64_cortex-a53)  Redmi AX6000/AX3000T/WR30U, Asus TUF-AX6000, ...
+#   - qualcommax/ipq807x (aarch64_cortex-a76)  Xiaomi AX3600/AX9000, Netgear RAX120, ...
+#   - armsr/armv8        (aarch64_generic)     generic ARMv8 (soft-routers, SBC, VMs)
+#   - x86/64             (x86_64)              soft-routers / barebones x86
+#
+# Triggers:
+#   - publishing a release  -> packages are attached to the release
+#   - manual run (Actions tab) -> packages are uploaded as workflow artifacts
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        openwrt_version: ["25.12.6", "25.12.7"]
+        target:
+          - board: mediatek
+            subtarget: filogic
+            arch: aarch64_cortex-a53
+          - board: qualcommax
+            subtarget: ipq807x
+            arch: aarch64_cortex-a76
+          - board: armsr
+            subtarget: armv8
+            arch: aarch64_generic
+          - board: x86
+            subtarget: "64"
+            arch: x86_64
+
+    name: build ${{ matrix.openwrt_version }} / ${{ matrix.target.arch }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read package version
+        id: pkg
+        run: |
+          version=$(grep -m1 '^PKG_VERSION:=' Makefile | cut -d= -f2 | tr -d '[:space:]')
+          release=$(grep -m1 '^PKG_RELEASE:=' Makefile | cut -d= -f2 | tr -d '[:space:]')
+          echo "version=${version}-r${release}" >> "$GITHUB_OUTPUT"
+          echo "Building traefik ${version}-r${release}"
+
+      - name: Download OpenWrt SDK
+        run: |
+          sdk_url="https://downloads.openwrt.org/releases/${{ matrix.openwrt_version }}/targets/${{ matrix.target.board }}/${{ matrix.target.subtarget }}/openwrt-sdk-${{ matrix.openwrt_version }}-${{ matrix.target.board }}-${{ matrix.target.subtarget }}_gcc-14.3.0_musl.Linux-x86_64.tar.zst"
+          echo "Downloading $sdk_url"
+          wget -q --show-progress "$sdk_url"
+
+      - name: Extract SDK
+        run: tar --zstd -xf openwrt-sdk-*.tar.zst
+
+      - name: Install packages feed
+        run: |
+          cd openwrt-sdk-*/
+          ./scripts/feeds update packages
+          ./scripts/feeds install -a -p packages
+
+      - name: Place traefik package into the feed
+        run: |
+          sdk=$(echo openwrt-sdk-*/)
+          mkdir -p "${sdk}feeds/packages/net/traefik"
+          cp -r Makefile files patches "${sdk}feeds/packages/net/traefik/"
+
+      - name: Compile traefik package
+        run: |
+          cd openwrt-sdk-*/
+          make package/traefik/compile V=s -j"$(nproc)"
+
+      - name: Collect packages
+        run: |
+          mkdir -p dist
+          find openwrt-sdk-*/bin/packages -name 'traefik_*.ipk' -exec cp -v {} dist/ \;
+          test -n "$(ls -A dist/*.ipk)" || { echo "no .ipk produced"; exit 1; }
+          (cd dist && sha256sum traefik_*.ipk > "SHA256SUMS.${{ matrix.openwrt_version }}.${{ matrix.target.arch }}.txt")
+
+      - name: Attach packages to the release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/traefik_*.ipk
+            dist/SHA256SUMS.*.txt
+
+      - name: Upload artifacts (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: traefik-${{ matrix.openwrt_version }}-${{ matrix.target.arch }}
+          path: dist/
+          if-no-files-found: error
