@@ -1,62 +1,91 @@
 diff --git a/go.mod b/go.mod
-index 4c3778cae..427e01917 100644
+index 427ace4..4708710 100644
 --- a/go.mod
 +++ b/go.mod
-@@ -171,6 +171,7 @@ require (
- 	github.com/baidubce/bce-sdk-go v0.9.275 // indirect
- 	github.com/benbjohnson/clock v1.3.5 // indirect
- 	github.com/beorn7/perks v1.0.1 // indirect
+@@ -17,10 +17,14 @@ require (
+ 	github.com/aws/aws-sdk-go-v2/service/ecs v1.53.16
+ 	github.com/aws/aws-sdk-go-v2/service/ssm v1.57.0
+ 	github.com/aws/smithy-go v1.28.9
 +	github.com/bitrvmpd/traefik-plugin-rewrite-headers v0.0.1
- 	github.com/blendle/zapdriver v1.3.1 // indirect
- 	github.com/bodgit/gssapi v0.0.4 // indirect
- 	github.com/bodgit/tsig v1.3.1 // indirect
-@@ -185,6 +186,9 @@ require (
+ 	github.com/cenkalti/backoff/v4 v4.3.0
+ 	github.com/containerd/errdefs v1.0.0
+ 	github.com/containous/alice v0.0.0-20181107144136-d83ebdd94cbd // No tag on the repo.
+ 	github.com/coreos/go-systemd/v22 v22.7.0
++	github.com/david-garcia-garcia/traefik-geoblock v1.2.5
++	github.com/david-garcia-garcia/traefik-modsecurity v1.8.1
++	github.com/david-garcia-garcia/traefik-realip v1.0.0-beta.5
+ 	github.com/docker/cli v29.10.2+incompatible
+ 	github.com/docker/go-connections v0.8.2
+ 	github.com/fatih/structs v1.1.0
+@@ -47,6 +51,7 @@ require (
+ 	github.com/kvtools/redis v1.2.1
+ 	github.com/kvtools/valkeyrie v1.0.0
+ 	github.com/kvtools/zookeeper v1.0.2
++	github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin v1.8.5
+ 	github.com/miekg/dns v1.1.74
+ 	github.com/mitchellh/copystructure v1.2.0
+ 	github.com/mitchellh/hashstructure v1.0.0
+@@ -64,6 +69,7 @@ require (
+ 	github.com/rs/zerolog v1.34.0
+ 	github.com/samber/slog-zerolog/v2 v2.9.2
+ 	github.com/sirupsen/logrus v1.10.2
++	github.com/solution-libre/traefik-plugin-robots-txt v0.2.2
+ 	github.com/spiffe/go-spiffe/v2 v2.8.1
+ 	github.com/stealthrocket/wasi-go v0.8.0
+ 	github.com/stealthrocket/wazergo v0.19.1
+@@ -197,6 +203,7 @@ require (
  	github.com/coreos/go-semver v0.3.1 // indirect
  	github.com/cpuguy83/dockercfg v0.3.2 // indirect
  	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
-+	github.com/david-garcia-garcia/traefik-geoblock v1.2.1
-+	github.com/david-garcia-garcia/traefik-modsecurity v1.8.1
-+	github.com/david-garcia-garcia/traefik-realip v1.0.0-beta.3
- 	github.com/deepmap/oapi-codegen v1.9.1 // indirect
++	github.com/david-garcia-garcia/traefik-middleware-utilities v1.0.15 // indirect
+ 	github.com/deepmap/oapi-codegen v1.10.0 // indirect
  	github.com/desertbit/timer v0.0.0-20180107155436-c41aec40b27f // indirect
  	github.com/distribution/reference v0.6.0 // indirect
-@@ -285,6 +289,7 @@ require (
- 	github.com/mailgun/multibuf v0.2.0 // indirect
- 	github.com/mattn/go-colorable v0.1.14 // indirect
+@@ -276,6 +283,7 @@ require (
+ 	github.com/imdario/mergo v0.3.16 // indirect
+ 	github.com/influxdata/line-protocol v0.0.0-20200327222509-2487e7298839 // indirect
+ 	github.com/infobloxopen/infoblox-go-client/v2 v2.12.0 // indirect
++	github.com/ip2location/ip2location-go/v9 v9.7.1 // indirect
+ 	github.com/jcmturner/aescts/v2 v2.0.0 // indirect
+ 	github.com/jcmturner/dnsutils/v2 v2.0.0 // indirect
+ 	github.com/jcmturner/gofork v1.7.6 // indirect
+@@ -289,6 +297,7 @@ require (
+ 	github.com/labbsr0x/bindman-dns-webhook v1.0.2 // indirect
+ 	github.com/labbsr0x/goh v1.0.1 // indirect
+ 	github.com/leodido/go-urn v1.5.0 // indirect
++	github.com/leprosus/golang-ttl-map v1.1.7 // indirect
+ 	github.com/linode/linodego/v2 v2.11.0 // indirect
+ 	github.com/liquidweb/liquidweb-cli v0.6.10 // indirect
+ 	github.com/liquidweb/liquidweb-go v1.6.4 // indirect
+@@ -296,6 +305,7 @@ require (
+ 	github.com/magiconair/properties v1.18.12 // indirect
+ 	github.com/mattn/go-colorable v0.1.15 // indirect
  	github.com/mattn/go-isatty v0.0.24 // indirect
-+	github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin v1.7.1
++	github.com/maxlerebourg/simpleredis v1.0.12 // indirect
  	github.com/mimuret/golang-iij-dpf v0.9.1 // indirect
  	github.com/mitchellh/go-homedir v1.1.0 // indirect
  	github.com/mitchellh/go-ps v1.0.0 // indirect
-@@ -345,6 +350,7 @@ require (
- 	github.com/shopspring/decimal v1.4.0 // indirect
- 	github.com/softlayer/softlayer-go v1.2.1 // indirect
- 	github.com/softlayer/xmlrpc v0.0.0-20200409220501-5f089df7cb7e // indirect
-+	github.com/solution-libre/traefik-plugin-robots-txt v0.2.2
- 	github.com/sony/gobreaker/v2 v2.4.0 // indirect
- 	github.com/sourcegraph/conc v0.3.0 // indirect
- 	github.com/spf13/afero v1.15.0 // indirect
-@@ -411,6 +417,15 @@ require (
- 	software.sslmate.com/src/go-pkcs12 v0.7.3 // indirect
- )
- 
-+require (
-+	github.com/david-garcia-garcia/traefik-middleware-utilities v1.0.3 // indirect
-+	github.com/ip2location/ip2location-go/v9 v9.7.1 // indirect
-+	github.com/leprosus/golang-ttl-map v1.1.7 // indirect
-+	github.com/maxlerebourg/simpleredis v1.0.12 // indirect
+@@ -329,6 +339,7 @@ require (
+ 	github.com/onsi/ginkgo v1.16.5 // indirect
+ 	github.com/opencontainers/go-digest v1.0.0 // indirect
+ 	github.com/openshift/gssapi v0.0.0-20161010215902-5fb4217df13b // indirect
 +	github.com/oschwald/maxminddb-golang v1.13.1 // indirect
+ 	github.com/ovh/go-ovh v1.10.0 // indirect
+ 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
+ 	github.com/peterhellberg/link v1.2.0 // indirect
+@@ -415,6 +426,7 @@ require (
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
+ 	k8s.io/streaming v0.37.1 // indirect
 +	lukechampine.com/uint128 v1.3.0 // indirect
-+)
-+
- // Dynamic config extension.
- replace github.com/traefik/traefik/dynamic/ext => ./pkg/config/dynamic/ext
- 
+ 	sigs.k8s.io/gateway-api-conformance-images v0.2.0 // indirect
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
+ 	sigs.k8s.io/randfill v1.0.0 // indirect
 diff --git a/go.sum b/go.sum
-index 9bd6eae2a..60f5b5839 100644
+index 56bc23e..f2f95ac 100644
 --- a/go.sum
 +++ b/go.sum
-@@ -226,6 +226,8 @@ github.com/beorn7/perks v1.0.0/go.mod h1:KWe93zE9D1o94FZ5RNwFwVgaQK1VOXiVxmqh+Ce
+@@ -233,6 +233,8 @@ github.com/beorn7/perks v1.0.0/go.mod h1:KWe93zE9D1o94FZ5RNwFwVgaQK1VOXiVxmqh+Ce
  github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
  github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
  github.com/bgentry/speakeasy v0.1.0/go.mod h1:+zsyZBPWlz7T6j88CTgSN5bM796AkVf0kBD4zp0CCIs=
@@ -65,60 +94,60 @@ index 9bd6eae2a..60f5b5839 100644
  github.com/bketelsen/crypt v0.0.3-0.20200106085610-5cbc8cc4026c/go.mod h1:MKsuJmJgSg28kpZDP6UIiPt0e0Oz0kqKNGyRaWEPv84=
  github.com/blendle/zapdriver v1.3.1 h1:C3dydBOWYRiOk+B8X9IVZ5IOe+7cl+tGOexN4QqHfpE=
  github.com/blendle/zapdriver v1.3.1/go.mod h1:mdXfREi6u5MArG4j9fewC+FGnXaBR+T4Ox4J2u4eHCc=
-@@ -305,6 +307,14 @@ github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSs
+@@ -312,6 +314,14 @@ github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSs
  github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
  github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
  github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-+github.com/david-garcia-garcia/traefik-geoblock v1.2.1 h1:5UeIEO9tYJdriL/An2LGyf0ohS7Ux7q2qbB3s+LJm8A=
-+github.com/david-garcia-garcia/traefik-geoblock v1.2.1/go.mod h1:kD6CwaQx14QqTqdJjLWNlzdgxGd2VzVCwBrtwqfiaTQ=
-+github.com/david-garcia-garcia/traefik-middleware-utilities v1.0.3 h1:UaJ/dR9xs0LwfgJYMai3MJWkZVDvCoK6Wt+jLWXFNyY=
-+github.com/david-garcia-garcia/traefik-middleware-utilities v1.0.3/go.mod h1:oQP+EKFW8Wa+iWd9VuHuqS/8jeMKZWs/jJr0O8WKfEQ=
++github.com/david-garcia-garcia/traefik-geoblock v1.2.5 h1:w89X1Mg/MBHdXrzBAmcSHfqOfrRoRiogKkUi+3PdIY4=
++github.com/david-garcia-garcia/traefik-geoblock v1.2.5/go.mod h1:+P6rV8UfLqcbCgMMVQ02513UIaTF1sDqutEqYOriKrc=
++github.com/david-garcia-garcia/traefik-middleware-utilities v1.0.15 h1:snS+2+q6SM/taiOPwLdF/72t4v+TCKPK3om5EJd4ilU=
++github.com/david-garcia-garcia/traefik-middleware-utilities v1.0.15/go.mod h1:oQP+EKFW8Wa+iWd9VuHuqS/8jeMKZWs/jJr0O8WKfEQ=
 +github.com/david-garcia-garcia/traefik-modsecurity v1.8.1 h1:5Ev7y/d+bBpfef/cucxe+kwmpgdPxmfI0a3lYgw+Y50=
 +github.com/david-garcia-garcia/traefik-modsecurity v1.8.1/go.mod h1:1QBE6KXEJKB5Hzk6VxQQCV04kF5CgLT3v76+emYDLRk=
-+github.com/david-garcia-garcia/traefik-realip v1.0.0-beta.3 h1:5Wl9Yby/8Wwggr1L+CK6IwUlnn7diVmJ7gRIQFQEvPo=
-+github.com/david-garcia-garcia/traefik-realip v1.0.0-beta.3/go.mod h1:QEieIyeJsQeuNgpKIjK9dowuHXhQtuofxr6St/8nWEY=
++github.com/david-garcia-garcia/traefik-realip v1.0.0-beta.5 h1:rk9UKYCVXJcBw3QjLAofCw44Fslb9OpcOzxEPrCg8LM=
++github.com/david-garcia-garcia/traefik-realip v1.0.0-beta.5/go.mod h1:wf4RGIbbc25+q6nyRALKo32vts95VuzaAUzSPp9nLVY=
  github.com/decred/dcrd/crypto/blake256 v1.0.0/go.mod h1:sQl2p6Y26YV+ZOcSTP6thNdn47hh8kt6rqSlvmrXFAc=
  github.com/decred/dcrd/dcrec/secp256k1/v4 v4.0.0-20210816181553-5444fa50b93d/go.mod h1:tmAIfUFEirG/Y8jhZ9M+h36obRZAk/1fcSpXwAVlfqE=
- github.com/deepmap/oapi-codegen v1.8.2/go.mod h1:YLgSKSDv/bZQB7N4ws6luhozi3cEdRktEqrX88CvjIw=
-@@ -732,6 +742,8 @@ github.com/influxdata/line-protocol v0.0.0-20200327222509-2487e7298839 h1:W9WBk7
+ github.com/decred/dcrd/dcrec/secp256k1/v4 v4.0.1/go.mod h1:hyedUtir6IdtD/7lIxGeCxkaw7y45JueMRL4DIyJDKs=
+@@ -739,6 +749,8 @@ github.com/influxdata/line-protocol v0.0.0-20200327222509-2487e7298839 h1:W9WBk7
  github.com/influxdata/line-protocol v0.0.0-20200327222509-2487e7298839/go.mod h1:xaLFMmpvUxqXtVkUJfg9QmT88cDaCJ3ZKgdZ78oO8Qo=
  github.com/infobloxopen/infoblox-go-client/v2 v2.12.0 h1:t45Mig7EI/+Syve3nv/cMQB+u6HWLOro0k+Lw7d+kLQ=
  github.com/infobloxopen/infoblox-go-client/v2 v2.12.0/go.mod h1:ZxXKVs9ac/GMcKpUfiRC2IMsVBKIgNSQXBwdYhOMc20=
 +github.com/ip2location/ip2location-go/v9 v9.7.1 h1:eXu/DqS13QE0h1Yrc9oji+6/anLD9KDf6Ulf5GdIQs8=
 +github.com/ip2location/ip2location-go/v9 v9.7.1/go.mod h1:MPLnsKxwQlvd2lBNcQCsLoyzJLDBFizuO67wXXdzoyI=
  github.com/jarcoal/httpmock v1.0.8/go.mod h1:ATjnClrvW/3tijVmpL/va5Z3aAyGvqU3gCT8nX0Txik=
- github.com/jarcoal/httpmock v1.4.1 h1:0Ju+VCFuARfFlhVXFc2HxlcQkfB+Xq12/EotHko+x2A=
- github.com/jarcoal/httpmock v1.4.1/go.mod h1:ftW1xULwo+j0R0JJkJIIi7UKigZUXCLLanykgjwBXL0=
-@@ -820,6 +832,8 @@ github.com/leodido/go-urn v1.2.0/go.mod h1:+8+nEpDfqqsY+g338gtMEUOtuK+4dEMhiQEgx
+ github.com/jarcoal/httpmock v1.4.2 h1:dKwiP/9zITCPfBLsDn3kchbSOu16JrnxtVEmL0fPRcI=
+ github.com/jarcoal/httpmock v1.4.2/go.mod h1:ftW1xULwo+j0R0JJkJIIi7UKigZUXCLLanykgjwBXL0=
+@@ -828,6 +840,8 @@ github.com/leodido/go-urn v1.2.0/go.mod h1:+8+nEpDfqqsY+g338gtMEUOtuK+4dEMhiQEgx
  github.com/leodido/go-urn v1.2.1/go.mod h1:zt4jvISO2HfUBqxjfIshjdMTYS56ZS/qv49ictyFfxY=
- github.com/leodido/go-urn v1.4.0 h1:WT9HwE9SGECu3lg4d/dIA+jxlljEa1/ffXKmRjqdmIQ=
- github.com/leodido/go-urn v1.4.0/go.mod h1:bvxc+MVxLKB4z00jd1z+Dvzr47oO32F/QSNjSBOlFxI=
+ github.com/leodido/go-urn v1.5.0 h1:pLqT2kq1zpHW/1D18QMjMpdtX7cekxqtJJjg5ANyWw0=
+ github.com/leodido/go-urn v1.5.0/go.mod h1:9BORnCDhdPBJNDEX+w1bJisa8yOKYi116VeO96s4ifE=
 +github.com/leprosus/golang-ttl-map v1.1.7 h1:cF4AAFDDnJTFSV+/42sKLhmMluvLdRlCGS2UaifH6UM=
 +github.com/leprosus/golang-ttl-map v1.1.7/go.mod h1:4QWHJPeVBbrkhOhXdhCv9IEiyj/YzkO04/iexy4vSe0=
  github.com/lestrrat-go/backoff/v2 v2.0.8/go.mod h1:rHP/q/r9aT27n24JQLa7JhSQZCKBBOiM/uP402WwN8Y=
  github.com/lestrrat-go/blackmagic v1.0.0/go.mod h1:TNgH//0vYSs8VXDCfkZLgIrVTTXQELZffUV0tz3MtdQ=
- github.com/lestrrat-go/codegen v1.0.2/go.mod h1:JhJw6OQAuPEfVKUCLItpaVLumDGWQznd1VaXrBk9TdM=
-@@ -876,6 +890,10 @@ github.com/mattn/go-tty v0.0.3/go.mod h1:ihxohKRERHTVzN+aSVRwACLCeqIoZAWpoICkkvr
+ github.com/lestrrat-go/blackmagic v1.0.1/go.mod h1:UrEqBzIR2U6CnzVyUtfM6oZNMt/7O7Vohk2J0OGSAtU=
+@@ -886,6 +900,10 @@ github.com/mattn/go-tty v0.0.3/go.mod h1:ihxohKRERHTVzN+aSVRwACLCeqIoZAWpoICkkvr
  github.com/matttproud/golang_protobuf_extensions v1.0.1/go.mod h1:D8He9yQNgCq6Z5Ld7szi9bcBfOoFv/3dc6xSMkL2PC0=
  github.com/maxatome/go-testdeep v1.12.0 h1:Ql7Go8Tg0C1D/uMMX59LAoYK7LffeJQ6X2T04nTH68g=
  github.com/maxatome/go-testdeep v1.12.0/go.mod h1:lPZc/HAcJMP92l7yI6TRz1aZN5URwUBUAfUNvrclaNM=
-+github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin v1.7.1 h1:+1tphdiEPF10lQu8QYGMJ8iWkYiIm4nS/bLeLgvaM4I=
-+github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin v1.7.1/go.mod h1:dRsPrPRa81E2EShwGUhR2TrGepFcbxCZrT86awENz0U=
++github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin v1.8.5 h1:dbZNd9r6xaTg0Cz9HIlMoaPeObCDO5drgpqOUiYcSUU=
++github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin v1.8.5/go.mod h1:dRsPrPRa81E2EShwGUhR2TrGepFcbxCZrT86awENz0U=
 +github.com/maxlerebourg/simpleredis v1.0.12 h1:VsJpk2l8U9QqxOWbYnEXbrs7iSNZFm2fNmFvlxYlQNk=
 +github.com/maxlerebourg/simpleredis v1.0.12/go.mod h1:lT4LX02SOsE9PxUcSrz1QW5ZnO86gPbaiYBxmtcXEls=
  github.com/miekg/dns v1.0.14/go.mod h1:W1PPwlIAgtquWBMBEV9nkV9Cazfe8ScdGz/Lj7v3Nrg=
  github.com/miekg/dns v1.1.26/go.mod h1:bPDLeHnStXmXAq1m/Ch/hvfNHr14JKNPMBo3VZKjuso=
  github.com/miekg/dns v1.1.41/go.mod h1:p6aan82bvRIyn+zDIv9xYNUpwa73JcSh9BKwknJysuI=
-@@ -1017,6 +1035,8 @@ github.com/openshift/gssapi v0.0.0-20161010215902-5fb4217df13b h1:it0YPE/evO6/m8
+@@ -1030,6 +1048,8 @@ github.com/openshift/gssapi v0.0.0-20161010215902-5fb4217df13b h1:it0YPE/evO6/m8
  github.com/openshift/gssapi v0.0.0-20161010215902-5fb4217df13b/go.mod h1:tNrEB5k8SI+g5kOlsCmL2ELASfpqEofI0+FLBgBdN08=
  github.com/opentracing/opentracing-go v1.2.0/go.mod h1:GxEUsuufX4nBwe+T+Wl9TAgYrxe9dPLANfrWvHYVTgc=
  github.com/openzipkin/zipkin-go v0.2.5/go.mod h1:KpXfKdgRDnnhsxw4pNIH9Md5lyFqKUa4YDFlwRYAMyE=
 +github.com/oschwald/maxminddb-golang v1.13.1 h1:G3wwjdN9JmIK2o/ermkHM+98oX5fS+k5MbwsmL4MRQE=
 +github.com/oschwald/maxminddb-golang v1.13.1/go.mod h1:K4pgV9N/GcK694KSTmVSDTODk4IsCNThNdTmnaBZ/F8=
- github.com/ovh/go-ovh v1.9.0 h1:6K8VoL3BYjVV3In9tPJUdT7qMx9h0GExN9EXx1r2kKE=
- github.com/ovh/go-ovh v1.9.0/go.mod h1:cTVDnl94z4tl8pP1uZ/8jlVxntjSIf09bNcQ5TJSC7c=
+ github.com/ovh/go-ovh v1.10.0 h1:TlH3Y7FRxgnPeYJHPbNSCESU8GkX2Sxo2ifaiS+IwH8=
+ github.com/ovh/go-ovh v1.10.0/go.mod h1:cTVDnl94z4tl8pP1uZ/8jlVxntjSIf09bNcQ5TJSC7c=
  github.com/pascaldekloe/goe v0.0.0-20180627143212-57f6aae5913c/go.mod h1:lzWF7FIEvWOWxwDKqyGYQf6ZUaNfKdP144TG7ZOy1lc=
-@@ -1164,6 +1184,8 @@ github.com/softlayer/softlayer-go v1.2.1/go.mod h1:Gz9/ktcmB7Z8EJlu+QEJJpkv8lAmn
+@@ -1175,6 +1195,8 @@ github.com/softlayer/softlayer-go v1.2.1/go.mod h1:Gz9/ktcmB7Z8EJlu+QEJJpkv8lAmn
  github.com/softlayer/xmlrpc v0.0.0-20200409220501-5f089df7cb7e h1:3OgWYFw7jxCZPcvAg+4R8A50GZ+CCkARF10lxu2qDsQ=
  github.com/softlayer/xmlrpc v0.0.0-20200409220501-5f089df7cb7e/go.mod h1:fKZCUVdirrxrBpwd9wb+lSoVixvpwAu8eHzbQB2tums=
  github.com/soheilhy/cmux v0.1.4/go.mod h1:IM3LyeVVIOuxMH7sFAkER9+bJ4dT7Ms6E4xg4kGIyLM=
@@ -127,13 +156,13 @@ index 9bd6eae2a..60f5b5839 100644
  github.com/sony/gobreaker v0.4.1/go.mod h1:ZKptC7FHNvhBz7dN2LGjPVBz2sZJmc0/PkyDJOjmxWY=
  github.com/sony/gobreaker/v2 v2.4.0 h1:g2KJRW1Ubty3+ZOcSEUN7K+REQJdN6yo6XvaML+jptg=
  github.com/sony/gobreaker/v2 v2.4.0/go.mod h1:pTyFJgcZ3h2tdQVLZZruK2C0eoFL1fb/G83wK1ZQl+s=
-@@ -2005,6 +2027,9 @@ knative.dev/networking v0.0.0-20251217020127-11890a5dabea h1:CsVi1M+NbPIfvBPWI9D
- knative.dev/networking v0.0.0-20251217020127-11890a5dabea/go.mod h1:gPzztUiSYDSB3yHx85xr4j2ZccEdiZDWlLsYHr7fQtg=
- knative.dev/pkg v0.0.0-20251216153728-9c8140b780d1 h1:pSZ4sRKm/Kq1ec+7Yhow6jUH0FKZjzrUHpPsy6Lu8pE=
- knative.dev/pkg v0.0.0-20251216153728-9c8140b780d1/go.mod h1:jU9OxeX3zL4W6aHpdMjMA/B7kgkm5JQv6PGMod2Qu/M=
+@@ -2016,6 +2038,9 @@ knative.dev/networking v0.0.0-20261102012212-6bc1029107dc h1:Z1C12sxZdr8cKXRSCXF
+ knative.dev/networking v0.0.0-20261102012212-6bc1029107dc/go.mod h1:lL79ILxQUqN1r5QDhgDeNre3Hxf9GM15v/NLQ7fZcwQ=
+ knative.dev/pkg v0.0.0-20261102011501-7b6dcbbe4ea4 h1:c5AUcSoFBbuGQvqibRX4X8+MCKZ+n1vOPvrVT1p64fY=
+ knative.dev/pkg v0.0.0-20261102011501-7b6dcbbe4ea4/go.mod h1:eiP8n2b6BwWg1j2zxZcy0IgEQoa+u8ZN7xfhkhWskNE=
 +lukechampine.com/uint128 v1.2.0/go.mod h1:c4eWIwlEGaxC/+H1VguhU4PHXNWDCDMUlWdIWl2j1gk=
 +lukechampine.com/uint128 v1.3.0 h1:cDdUVfRwDUDovz610ABgFD17nXD4/uDgVHl2sC3+sbo=
 +lukechampine.com/uint128 v1.3.0/go.mod h1:c4eWIwlEGaxC/+H1VguhU4PHXNWDCDMUlWdIWl2j1gk=
  mvdan.cc/xurls/v2 v2.5.0 h1:lyBNOm8Wo71UknhUs4QTFUNNMyxy2JEIaKKo0RWOh+8=
  mvdan.cc/xurls/v2 v2.5.0/go.mod h1:yQgaGQ1rFtJUzkmKiHYSSfuQxqfYmd//X6PxvholpeE=
- pgregory.net/rapid v1.2.0 h1:keKAYRcjm+e1F0oAuU5F5+YPAWcyxNNRK2wud503Gnk=
+ rsc.io/binaryregexp v0.2.0/go.mod h1:qTv7/COck+e2FymRvadv62gMdZztPaShugOCi3I+8D8=
