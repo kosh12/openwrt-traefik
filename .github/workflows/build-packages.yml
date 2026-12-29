@@ -81,6 +81,9 @@ jobs:
       - name: Compile traefik package
         run: |
           cd openwrt-sdk-*/
+          # Generate a non-interactive .config first; otherwise make tries to
+          # run the ncurses menuconfig UI and fails on a headless runner.
+          make defconfig
           make package/traefik/compile V=s -j"$(nproc)"
 
       - name: Collect packages
