@@ -66,17 +66,20 @@ jobs:
       - name: Extract SDK
         run: tar --zstd -xf openwrt-sdk-*.tar.zst
 
-      - name: Install packages feed
+      - name: Update packages feed
         run: |
           cd openwrt-sdk-*/
           ./scripts/feeds update packages
-          ./scripts/feeds install -a -p packages
 
       - name: Place traefik package into the feed
         run: |
           sdk=$(echo openwrt-sdk-*/)
           mkdir -p "${sdk}feeds/packages/net/traefik"
           cp -r Makefile files patches "${sdk}feeds/packages/net/traefik/"
+          # Install feeds AFTER copying the package so that traefik itself
+          # gets linked into package/feeds/packages/ and becomes a make target.
+          cd "${sdk}"
+          ./scripts/feeds install -a -p packages
 
       - name: Compile traefik package
         run: |
