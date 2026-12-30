@@ -12,7 +12,7 @@ Traefik as a dedicated **unprivileged `traefik` user by default** — not as
 root. If the proxy is compromised, the attacker gets a useless account
 instead of full control over the router (firewall, keys, other services).
 
-The `traefik` user and group (UID/GID 102) are created automatically by the
+The `traefik` user and group (UID/GID 502) are created automatically by the
 post-install script, which also gives `traefik` ownership of `/etc/traefik`
 and fixes permissions on `acme.json` (see below).
 
@@ -132,10 +132,10 @@ so install them with `--allow-untrusted`. On the router's console
 . /etc/openwrt_release && echo "$DISTRIBUTION_ARCHITECTURE"
 
 # 2. Download the package for your architecture
-#    (replace v3.8.3-r2 with the latest release tag)
+#    (replace v3.8.3-r3 with the latest release tag)
 ARCH=$(. /etc/openwrt_release && echo "$DISTRIBUTION_ARCHITECTURE")
 wget -O /tmp/traefik.apk \
-  "https://github.com/kosh12/openwrt-traefik/releases/download/v3.8.3-r2/traefik-3.8.3-r2_${ARCH}.apk"
+  "https://github.com/kosh12/openwrt-traefik/releases/download/v3.8.3-r3/traefik-3.8.3-r3_${ARCH}.apk"
 
 # 3. Install the unsigned package
 apk add --allow-untrusted /tmp/traefik.apk

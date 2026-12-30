@@ -1,8 +1,13 @@
+# Directory of this Makefile (must be captured first, before any other
+# include, so MAKEFILE_LIST still ends with this file). $(CURDIR) is NOT
+# usable here: the OpenWrt build runs make from the buildroot root.
+SELF_DIR:=$(dir $(abspath $(lastword $(MAKEFILE_LIST))))
+
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=traefik
 PKG_VERSION:=3.8.3
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/traefik/traefik/tar.gz/v$(PKG_VERSION)?
@@ -18,10 +23,24 @@ PKG_BUILD_FLAGS:=no-mips16
 
 GO_PKG:=github.com/traefik/traefik
 GO_PKG_LDFLAGS:=-s -w
-GO_PKG_LDFLAGS_X:=$(GO_PKG)/version.Version=$(PKG_VERSION)
+# NOTE: the module path is github.com/traefik/traefik/v3 and the version
+# package lives in pkg/version — pointing -X at the wrong symbol silently
+# does nothing and the binary reports "dev".
+GO_PKG_LDFLAGS_X:=github.com/traefik/traefik/v3/pkg/version.Version=$(PKG_VERSION)
 
 include $(INCLUDE_DIR)/package.mk
 include $(TOPDIR)/feeds/packages/lang/golang/golang-package.mk
+
+define Build/Prepare
+	$(call Build/Prepare/Default)
+	# The traefik source tree ships without the compiled Web UI assets
+	# (they are gitignored upstream and built by the traefik CI via
+	# `make generate-webui`). Inject the prebuilt assets for this version
+	# so the dashboard gets embedded into the binary; without them the
+	# dashboard route fails at startup with
+	# "parsing index template: pattern matches no files: index.html".
+	$(TAR) -C $(PKG_BUILD_DIR)/webui/static -xzf $(SELF_DIR)webui-assets/traefik-webui-$(PKG_VERSION).tar.gz
+endef
 
 define Package/$(PKG_NAME)
 	SUBMENU:=Web Servers/Proxies
