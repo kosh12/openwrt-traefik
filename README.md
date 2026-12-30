@@ -7,7 +7,7 @@ Traefik proxy for the OpenWRT operating system with embedded plugins
 
 Traefik terminates TLS and parses untrusted network traffic, so a
 vulnerability in it (or in a plugin) can be reached directly from the
-internet. For security hardening (повышение безопасности) this package runs
+internet. For security hardening this package runs
 Traefik as a dedicated **unprivileged `traefik` user by default** — not as
 root. If the proxy is compromised, the attacker gets a useless account
 instead of full control over the router (firewall, keys, other services).
