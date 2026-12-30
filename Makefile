@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=traefik
 PKG_VERSION:=3.8.3
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/traefik/traefik/tar.gz/v$(PKG_VERSION)?
@@ -39,6 +39,32 @@ endef
 define Package/$(PKG_NAME)/conffiles
 /etc/config/$(PKG_NAME)
 /etc/$(PKG_NAME)/$(PKG_NAME).yml
+endef
+
+define Package/$(PKG_NAME)/postinst
+#!/bin/sh
+# Create an unprivileged traefik user/group if they do not exist yet.
+# UID/GID 102 is unused by the OpenWrt base system.
+if ! grep -q '^traefik:' /etc/group 2>/dev/null; then
+	echo 'traefik:x:102:' >> /etc/group
+fi
+if ! grep -q '^traefik:' /etc/passwd 2>/dev/null; then
+	echo 'traefik:x:102:102:traefik proxy:/var/lib/traefik:/bin/false' >> /etc/passwd
+fi
+mkdir -p /var/lib/traefik
+chown traefik:traefik /var/lib/traefik 2>/dev/null || true
+
+# Let traefik own and modify its configuration directory.
+if [ -d /etc/traefik ]; then
+	chown -R traefik:traefik /etc/traefik 2>/dev/null || true
+fi
+
+# ACME certificate storage must only be readable/writable by traefik.
+if [ -f /etc/traefik/acme.json ]; then
+	chown traefik:traefik /etc/traefik/acme.json
+	chmod 600 /etc/traefik/acme.json
+fi
+exit 0
 endef
 
 define Package/$(PKG_NAME)/install

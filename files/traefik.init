@@ -24,6 +24,7 @@ start_service() {
 	local std_err std_out
 	local traefik_enabled
 	local command
+	local user group
 
 	# Launch service
 	config_load $APP
@@ -35,6 +36,15 @@ start_service() {
 	config_get_bool std_err "config" log_stderr 1
 	config_get config_file "config" config_file /etc/$APP/$APP.yml
 	config_get working_directory "config" working_directory /run/$APP
+	config_get user "config" user traefik
+	config_get group "config" group traefik
+
+	# Create the working directory as root and hand it over to the service
+	# user: an unprivileged process cannot create directories in /run itself.
+	if [ ! -d "$working_directory" ]; then
+		mkdir -p "$working_directory"
+	fi
+	chown "$user:$group" "$working_directory" 2>/dev/null || true
 
 	procd_open_instance $APP
 	command="$PROG"
@@ -52,6 +62,10 @@ start_service() {
 	procd_set_param respawn
 	procd_set_param stdout "$std_out"
 	procd_set_param stderr "$std_err"
+
+	# Run as an unprivileged user/group (configurable via UCI).
+	procd_set_param user "$user"
+	procd_set_param group "$group"
 
 	append_env() {
 		procd_set_param env "$1"
