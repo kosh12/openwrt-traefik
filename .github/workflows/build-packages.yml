@@ -77,7 +77,7 @@ jobs:
           # The build system scans $(TOPDIR)/package/** directly (no feed
           # index involved), so the package becomes a make target right away.
           mkdir -p "${sdk}package/net/traefik"
-          cp -r Makefile files patches "${sdk}package/net/traefik/"
+          cp -r Makefile files patches webui-assets "${sdk}package/net/traefik/"
           # Install feed packages (golang1.27 host compiler etc.)
           cd "${sdk}"
           ./scripts/feeds install -a -p packages
