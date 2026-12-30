@@ -44,12 +44,12 @@ endef
 define Package/$(PKG_NAME)/postinst
 #!/bin/sh
 # Create an unprivileged traefik user/group if they do not exist yet.
-# UID/GID 102 is unused by the OpenWrt base system.
+# UID/GID 502 is unused by the OpenWrt base system.
 if ! grep -q '^traefik:' /etc/group 2>/dev/null; then
-	echo 'traefik:x:102:' >> /etc/group
+	echo 'traefik:x:502:' >> /etc/group
 fi
 if ! grep -q '^traefik:' /etc/passwd 2>/dev/null; then
-	echo 'traefik:x:102:102:traefik proxy:/var/lib/traefik:/bin/false' >> /etc/passwd
+	echo 'traefik:x:502:502:traefik proxy:/var/lib/traefik:/bin/false' >> /etc/passwd
 fi
 mkdir -p /var/lib/traefik
 chown traefik:traefik /var/lib/traefik 2>/dev/null || true
