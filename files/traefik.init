@@ -25,6 +25,7 @@ start_service() {
 	local traefik_enabled
 	local command
 	local user group
+	local timezone
 
 	# Launch service
 	config_load $APP
@@ -38,6 +39,7 @@ start_service() {
 	config_get working_directory "config" working_directory /run/$APP
 	config_get user "config" user traefik
 	config_get group "config" group traefik
+	config_get timezone "config" timezone
 
 	# Create the working directory as root and hand it over to the service
 	# user: an unprivileged process cannot create directories in /run itself.
@@ -71,6 +73,13 @@ start_service() {
 		procd_set_param env "$1"
 	}
 	config_list_foreach "config" env append_env
+
+	# OpenWrt keeps the system timezone in /etc/TZ, which Go (Traefik)
+	# does not read — pass it explicitly as TZ or logs are in UTC.
+	if [ -z "$timezone" ]; then
+		timezone=$(cat /etc/TZ 2>/dev/null)
+	fi
+	[ -n "$timezone" ] && procd_set_param env "TZ=$timezone"
 
 	procd_close_instance
 }

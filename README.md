@@ -106,6 +106,21 @@ certificatesResolvers:
 - If you change `user`/`group` in UCI to an account that does not exist,
   the service will fail to start; check the system log (`logread`).
 
+## Timezone in logs
+
+Traefik is written in Go and does not read OpenWrt's `/etc/TZ`, so its log
+timestamps would be in UTC. The init script passes the system timezone (or
+`option timezone '...'` from UCI) to the process as `TZ`:
+
+```sh
+# Check what the system uses
+cat /etc/TZ          # e.g. MSK-3
+# Override for Traefik only if needed
+uci set traefik.config.timezone='Europe/Moscow'   # requires the tzdata package
+uci commit traefik
+/etc/init.d/traefik restart
+```
+
 ## Prebuilt packages
 
 Ready-to-install packages are built automatically for OpenWrt **25.12.x**
@@ -132,10 +147,10 @@ so install them with `--allow-untrusted`. On the router's console
 . /etc/openwrt_release && echo "$DISTRIBUTION_ARCHITECTURE"
 
 # 2. Download the package for your architecture
-#    (replace v3.8.3-r3 with the latest release tag)
+#    (replace v3.8.3-r4 with the latest release tag)
 ARCH=$(. /etc/openwrt_release && echo "$DISTRIBUTION_ARCHITECTURE")
 wget -O /tmp/traefik.apk \
-  "https://github.com/kosh12/openwrt-traefik/releases/download/v3.8.3-r3/traefik-3.8.3-r3_${ARCH}.apk"
+  "https://github.com/kosh12/openwrt-traefik/releases/download/v3.8.3-r4/traefik-3.8.3-r4_${ARCH}.apk"
 
 # 3. Install the unsigned package
 apk add --allow-untrusted /tmp/traefik.apk
